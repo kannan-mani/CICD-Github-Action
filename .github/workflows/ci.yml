@@ -1,20 +1,37 @@
-name: FastAPI CI
-on: [push]
-jobs: 
+name: Python CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+
     steps:
-      - name: Checkout Repository
-        uses: actions/checkout@v3
+      - name: Checkout code
+        uses: actions/checkout@v4
 
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: '3.12'
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: |
-          pip install -r requirements.txt
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install httpx2
 
-      - name: Run Tests
-        run: pytest
+      - name: Verify dependencies
+        run: |
+          python -m pip show httpx2
+          python -c "import httpx2; print('httpx2 installed successfully')"
+
+      - name: Run tests
+        run: pytest --maxfail=1 --disable-warnings -q
