@@ -4,4 +4,6 @@ sqlalchemy
 pydantic
 psycopg[binary]
 python-dotenv
+starlette
+httpx2
 pytest

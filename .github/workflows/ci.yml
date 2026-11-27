@@ -12,11 +12,17 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install Dependencies
+      - name: Install dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install -r requirements.txt
+          python -m pip install -r requirements.txt
 
-      - name: Run Tests 
+      - name: Verify TestClient dependencies
         run: |
-          pytest --maxfail=1 --disable-warnings -q
+          python -m pip show fastapi
+          python -m pip show starlette
+          python -m pip show httpx2
+          python -c "from fastapi.testclient import TestClient; print('TestClient imported successfully')"
+
+      - name: Run tests
+        run: python -m pytest -v --maxfail=1 --disable-warnings
